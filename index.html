@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Demo</title>
+    <style>
+        /* ===== CSS STYLES ===== */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #output {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e9f7ef;
+            border-left: 4px solid #28a745;
+            border-radius: 5px;
+            display: none; /* hidden by default */
+        }
+
+        #colorBox {
+            width: 100%;
+            height: 80px;
+            border-radius: 8px;
+            background-color: #cccccc;
+            margin: 10px 0;
+            transition: background-color 0.5s ease;
+        }
+
+        #counter {
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+            color: #333;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        #clockDisplay {
+            font-size: 35px;
+            font-weight: bold;
+            text-align: center;
+            color: #007bff;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌐 How JavaScript Works</h1>
+    <p style="text-align:center; color:#666;">
+        JavaScript makes websites <strong>interactive</strong>.
+        Below are live examples showing what it can do.
+    </p>
+
+    <!-- ============================================ -->
+    <!-- DEMO 1: Responding to Button Clicks          -->
+    <!-- ============================================ -->
+    <div class="card">
+        <h2>✅ Demo 1: Button Click Response</h2>
+        <p>
+            JavaScript listens for <strong>events</strong> like button clicks.
+            When you click the button below, JS runs a function and
+            displays a message on the page — <em>without reloading the page!</em>
+        </p>
+
+        <!-- This button triggers the showMessage() function when clicked -->
+        <button onclick="showMessage()">Click Me!</button>
+
+        <!-- This paragraph is hidden at first. JS will make it visible -->
+        <div id="output">
+            👋 Hello, Ma Songtao! JavaScript just responded to your click!
+        </div>
+
+        <!-- HOW IT WORKS explanation -->
+        <details style="margin-top:15px; color:#555;">
+            <summary><strong>📖 How this works</strong></summary>
+            <pre style="background:#f8f9fa; padding:10px; border-radius:5px; overflow:auto;">
+// JavaScript function that runs when button is clicked
+function showMessage() {
+    // Get the element with id="output"
+    let output = document.getElementById("output");
+
+    // Change its display from "none" to "block" (make it visible)
+    output.style.display = "block";
+}
+            </pre>
+        </details>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- DEMO 2: Changing Page Content                -->
+    <!-- ============================================ -->
+    <div class="card">
+        <h2>🎨 Demo 2: Change Page Content</h2>
+        <p>
+            JavaScript can <strong>read and change</strong> anything on the page —
+            text, colors, images, and more. Click a button to change the box color below.
+        </p>
+
+        <!-- Color box that will change -->
+        <div id="colorBox"></div>
+
+        <!-- Buttons call changeColor() with different color values -->
+        <div class="btn-group">
+            <button onclick="changeColor('red')">🔴 Red</button>
+            <button onclick="changeColor('#007bff')">🔵 Blue</button>
+            <button onclick="changeColor('#28a745')" class="btn-success">🟢 Green</button>
+            <button onclick="changeColor('#f39c12')" style="background:#f39c12;">🟡 Yellow</button>
+        </div>
+
+        <details style="margin-top:15px; color:#555;">
+            <summary><strong>📖 How this works</strong></summary>
+            <pre style="background:#f8f9fa; padding:10px; border-radius:5px; overflow:auto;">
+// This function accepts a color value as input
+function changeColor(color) {
+    // Find the colorBox element
+    let box = document.getElementById("colorBox");
+
+    // Change its background color using the passed value
+    box.style.backgroundColor = color;
+}
+            </pre>
+        </details>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- DEMO 3: Counter (Variables & Logic)          -->
+    <!-- ============================================ -->
+    <div class="card">
+        <h2>🔢 Demo 3: Counter (Variables & Logic)</h2>
+        <p>
+            JavaScript stores data in <strong>variables</strong> and can
+            perform logic like adding, subtracting, and resetting values.
+        </p>
+
+        <!-- Counter display -->
+        <div id="counter">0</div>
+
+        <div class="btn-group">
+            <button class="btn-success" onclick="updateCounter(1)">➕ Add</button>
+            <button class="btn-danger" onclick="updateCounter(-1)">➖ Subtract</button>
+            <button onclick="resetCounter()" style="background:#6c757d;">🔄 Reset</button>
+        </div>
+
+        <details style="margin-top:15px; color:#555;">
+            <summary><strong>📖 How this works</strong></summary>
+            <pre style="background:#f8f9fa; padding:10px; border-radius:5px; overflow:auto;">
+// Variable to store the current count
+let count = 0;
+
+// Add or subtract based on the value passed in
+function updateCounter(amount) {
+    count += amount; // e.g. count = count + 1
+
+    // Update the displayed number on the page
+    document.getElementById("counter").textContent = count;
+}
+
+// Reset count back to zero
+function resetCounter() {
+    count = 0;
+    document.getElementById("counter").textContent = count;
+}
+            </pre>
+        </details>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- DEMO 4: Live Clock (setInterval)             -->
+    <!-- ============================================ -->
+    <div class="card">
+        <h2>⏰ Demo 4: Live Clock (Timers)</h2>
+        <p>
+            JavaScript can run code <strong>automatically on a timer</strong>.
+            The clock below updates every second using <code>setInterval()</code>.
+        </p>
+
+        <!-- Clock display -->
+        <div id="clockDisplay">Loading...</div>
+
+        <details style="margin-top:15px; color:#555;">
+            <summary><strong>📖 How this works</strong></summary>
+            <pre style="background:#f8f9fa; padding:10px; border-radius:5px; overflow:auto;">
+// Function to get and display the current time
+function updateClock() {
+    let now = new Date();       // Get current date & time
+    let hours   = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    // Format: HH:MM:SS (add leading zero if needed)
+    let timeString =
+        String(hours).padStart(2, '0') + ':' +
+        String(minutes).padStart(2, '0') + ':' +
+        String(seconds).padStart(2, '0');
+
+    // Display on the page
+    document.getElementById("clockDisplay").textContent = timeString;
+}
+
+// Run updateClock() every 1000 milliseconds (1 second)
+setInterval(updateClock, 1000);
+            </pre>
+        </details>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- DEMO 5: User Input                           -->
+    <!-- ============================================ -->
+    <div class="card">
+        <h2>💬 Demo 5: Reading User Input</h2>
+        <p>
+            JavaScript can <strong>read what users type</strong> and
+            respond to it instantly.
+        </p>
+
+        <!-- Input field and button -->
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Type your name here..."
+            style="padding:10px; width:70%; border-radius:5px; border:1px solid #ccc; font-size:15px;"
+        />
+        <button onclick="greetUser()" style="margin-top:10px;">👋 Greet Me</button>
+
+        <!-- Output message -->
+        <div id="greetOutput" style="margin-top:10px; font-size:18px; color:#007bff; font-weight:bold;"></div>
+
+        <details style="margin-top:15px; color:#555;">
+            <summary><strong>📖 How this works</strong></summary>
+            <pre style="background:#f8f9fa; padding:10px; border-radius:5px; overflow:auto;">
+function greetUser() {
+    // Read what the user typed in the input field
+    let name = document.getElementById("nameInput").value;
+
+    // Check if the input is empty
+    if (name === "") {
+        document.getElementById("greetOutput").textContent
+            = "⚠️ Please type your name first!";
+    } else {
+        // Display a personalized greeting
+        document.getElementById("greetOutput").textContent
+            = "🎉 Hello, " + name + "! Welcome to JavaScript!";
+    }
+}
+            </pre>
+        </details>
+    </div>
+
+
+    <!-- ===== JAVASCRIPT SECTION ===== -->
+    <!--
+        JavaScript is placed at the BOTTOM of the page.
+        This ensures the HTML elements load first before
+        JavaScript tries to find and interact with them.
+    -->
+    <script>
+
+        // ---- DEMO 1: Show Message ----
+        function showMessage() {
+            let output = document.getElementById("output");
+            output.style.display = "block";
+        }
+
+        // ---- DEMO 2: Change Color ----
+        function changeColor(color) {
+            let box = document.getElementById("colorBox");
+            box.style.backgroundColor = color;
+        }
+
+        // ---- DEMO 3: Counter ----
+        let count = 0;
+
+        function updateCounter(amount) {
+            count += amount;
+            document.getElementById("counter").textContent = count;
+        }
+
+        function resetCounter() {
+            count = 0;
+            document.getElementById("counter").textContent = count;
+        }
+
+        // ---- DEMO 4: Live Clock ----
+        function updateClock() {
+            let now     = new Date();
+            let hours   = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            let timeString =
+                String(hours).padStart(2, '0')   + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+
+            document.getElementById("clockDisplay").textContent = timeString;
+        }
+
+        // Start the clock immediately and update every second
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // ---- DEMO 5: Greet User ----
+        function greetUser() {
+            let name = document.getElementById("nameInput").value;
+
+            if (name === "") {
+                document.getElementById("greetOutput").textContent
+                    = "⚠️ Please type your name first!";
+            } else {
+                document.getElementById("greetOutput").textContent
+                    = "🎉 Hello, " + name + "! Welcome to JavaScript!";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
